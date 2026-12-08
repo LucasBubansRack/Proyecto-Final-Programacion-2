@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalle del prestamo')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="contenedor">
+    <header class="page-header">
+        <h1 th:text="'Prestamo #' + ${prestamo.id}">Prestamo #1</h1>
+        <a class="btn" th:href="@{/prestamos}">Volver</a>
+    </header>
+
+    <section class="ficha">
+        <div><strong>Cliente:</strong>
+            <span th:text="${prestamo.cliente.apellido + ', ' + prestamo.cliente.nombre}">-</span></div>
+        <div><strong>Fecha inicio:</strong>
+            <span th:text="${#temporals.format(prestamo.fechaInicio,'dd/MM/yyyy')}">-</span></div>
+        <div><strong>Dias:</strong> <span th:text="${prestamo.cantidadDias}">-</span></div>
+        <div><strong>Devolucion prevista:</strong>
+            <span th:text="${#temporals.format(prestamo.fechaDevolucionPrevista,'dd/MM/yyyy')}">-</span></div>
+        <div th:if="${prestamo.fechaDevolucionReal != null}"><strong>Devolucion real:</strong>
+            <span th:text="${#temporals.format(prestamo.fechaDevolucionReal,'dd/MM/yyyy')}">-</span></div>
+        <div><strong>Estado:</strong>
+            <span class="badge"
+                  th:classappend="${prestamo.estado.name()=='ACTIVO'} ? 'badge-naranja' : 'badge-verde'"
+                  th:text="${prestamo.estado}">ACTIVO</span></div>
+    </section>
+
+    <h2 class="seccion-titulo">Detalle de herramientas</h2>
+    <table class="tabla">
+        <thead>
+        <tr><th>Herramienta</th><th>Cantidad</th><th>Precio/dia aplicado</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="d : ${prestamo.detalles}">
+            <td th:text="${d.herramienta.nombre}">Taladro</td>
+            <td th:text="${d.cantidad}">1</td>
+            <td th:text="'$ ' + ${#numbers.formatDecimal(d.precioPorDiaAplicado,1,2)}">$ 0,00</td>
+            <td th:text="'$ ' + ${#numbers.formatDecimal(d.subtotal,1,2)}">$ 0,00</td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+            <td colspan="3" class="total-label">IMPORTE TOTAL</td>
+            <td class="total-valor" th:text="'$ ' + ${#numbers.formatDecimal(prestamo.importeTotal,1,2)}">$ 0,00</td>
+        </tr>
+        </tfoot>
+    </table>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

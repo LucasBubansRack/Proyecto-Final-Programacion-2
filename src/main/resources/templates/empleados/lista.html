@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Empleados y roles')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="contenedor">
+    <header class="page-header"><h1>Empleados y administradores</h1>
+        <a class="btn btn-primario" th:href="@{/empleados/nuevo}">+ Nueva cuenta</a>
+    </header>
+    <p>Solo un administrador puede crear cuentas, cambiar roles y dar de baja usuarios. No existe registro publico de clientes.</p>
+    <p class="exito" th:if="${exito}" th:text="${exito}"></p>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <div class="tabla-responsive"><table class="tabla">
+        <thead><tr><th>Nombre</th><th>Apellido</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody><tr th:each="e : ${empleados}">
+            <td th:text="${e.nombre}"></td><td th:text="${e.apellido}"></td>
+            <td th:text="${e.username}"></td><td th:text="${e.rol}"></td>
+            <td th:text="${e.activo} ? 'Activo' : 'Inactivo'"></td>
+            <td class="acciones">
+                <a class="btn" th:href="@{/empleados/editar/{id}(id=${e.id})}">Editar / Rol</a>
+                <form method="post" th:action="@{/empleados/baja/{id}(id=${e.id})}"
+                      th:if="${e.activo and e.id != session.empleado.id}">
+                    <input type="hidden" name="tokenEmpleados" th:value="${tokenEmpleados}">
+                    <button class="btn" type="submit">Dar de baja</button>
+                </form>
+                <span th:if="${e.id == session.empleado.id}">Tu cuenta</span>
+            </td>
+        </tr></tbody>
+    </table></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body></html>

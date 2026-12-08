@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} + ' - Alquiler de Herramientas'">Alquiler de Herramientas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<nav class="navbar" th:fragment="navbar">
+    <div class="navbar-inner">
+        <a class="brand" th:href="@{/}">AlquilerTools</a>
+        <ul class="nav-links">
+            <li><a th:href="@{/}" th:classappend="${vista=='inicio'} ? 'activo'">Inicio</a></li>
+            <li><a th:href="@{/clientes}" th:classappend="${vista=='clientes'} ? 'activo'">Clientes</a></li>
+            <li><a th:href="@{/herramientas}" th:classappend="${vista=='herramientas'} ? 'activo'">Herramientas</a></li>
+            <li><a th:href="@{/stock}" th:classappend="${vista=='stock'} ? 'activo'">Stock</a></li>
+            <li><a th:href="@{/prestamos}" th:classappend="${vista=='prestamos'} ? 'activo'">Prestamos</a></li>
+            <li><a th:href="@{/devoluciones}" th:classappend="${vista=='devoluciones'} ? 'activo'">Devoluciones</a></li>
+            <li th:if="${session.empleado.rol.name() == 'ADMINISTRADOR'}"><a th:href="@{/empleados}" th:classappend="${vista=='empleados'} ? 'activo'">Empleados y roles</a></li>
+        </ul>
+        <div class="nav-usuario" th:if="${session.empleado != null}">
+            <span th:text="'Hola, ' + ${session.empleado.nombre} + ' (' + ${session.empleado.rol} + ')'">Hola, Admin</span>
+            <a th:href="@{/logout}">Salir</a>
+        </div>
+    </div>
+</nav>
+
+<footer class="footer" th:fragment="footer">
+    <p>TP Final - Programacion 2 - Sistema de Alquiler de Herramientas - Spring Boot + JPA/Hibernate</p>
+</footer>
+
+</body>
+</html>

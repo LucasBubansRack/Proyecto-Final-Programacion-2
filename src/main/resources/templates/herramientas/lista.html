@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Herramientas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="contenedor">
+    <header class="page-header">
+        <h1>Herramientas</h1>
+        <a class="btn btn-primario" th:href="@{/herramientas/nueva}">+ Nueva herramienta</a>
+    </header>
+
+    <div class="alerta exito" th:if="${exito}" th:text="${exito}"></div>
+
+    <form class="barra-busqueda" method="get" th:action="@{/herramientas}">
+        <input type="text" name="q" th:value="${q}" placeholder="Buscar por nombre o marca...">
+        <button class="btn" type="submit">Buscar</button>
+    </form>
+
+    <table class="tabla">
+        <thead>
+        <tr>
+            <th>#</th><th>Nombre</th><th>Categoria</th><th>Marca</th>
+            <th>Precio/dia</th><th>Disponible</th><th>Estado</th><th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="h : ${herramientas}">
+            <td th:text="${h.id}">1</td>
+            <td th:text="${h.nombre}">Taladro</td>
+            <td th:text="${h.categoria != null ? h.categoria.nombre : '-'}">Electricas</td>
+            <td th:text="${h.marca}">Bosch</td>
+            <td th:text="'$ ' + ${#numbers.formatDecimal(h.precioPorDia,1,2)}">$ 0,00</td>
+            <td th:text="${h.cantidadDisponible} + ' / ' + ${h.cantidadTotal}">0 / 0</td>
+            <td>
+                <span class="badge"
+                      th:classappend="${h.estado.name()=='DISPONIBLE'} ? 'badge-verde' : 'badge-gris'"
+                      th:text="${h.estado}">DISPONIBLE</span>
+            </td>
+            <td class="acciones">
+                <a class="btn btn-mini" th:href="@{/herramientas/editar/{id}(id=${h.id})}">Editar</a>
+                <a class="btn btn-mini btn-peligro" th:href="@{/herramientas/baja/{id}(id=${h.id})}">Baja</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(herramientas)}">
+            <td colspan="8" class="vacio">No hay herramientas para mostrar.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

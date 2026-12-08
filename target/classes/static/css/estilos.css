@@ -1,0 +1,390 @@
+/* ============================================================
+   Hoja de estilos - Alquiler de Herramientas
+   Estilo simple / principiante
+   ============================================================ */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f0f0;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Barra de navegacion (pestanas) ---------- */
+.navbar {
+    background-color: #003366;
+    padding: 10px;
+}
+
+.navbar-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.brand {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Las pestanas se ven como botones con borde */
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    display: inline-block;
+    margin: 2px;
+}
+
+.nav-links a {
+    display: inline-block;
+    background-color: #dddddd;
+    color: #000000;
+    text-decoration: none;
+    padding: 6px 12px;
+    border: 1px solid #999999;
+}
+
+.nav-links a:hover {
+    background-color: #cccccc;
+}
+
+/* La pestana activa se ve resaltada */
+.nav-links a.activo {
+    background-color: #ffcc00;
+    font-weight: bold;
+}
+
+.nav-usuario {
+    margin-top: 8px;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.nav-usuario a {
+    color: #ffcc00;
+    margin-left: 8px;
+}
+
+/* ---------- Contenido ---------- */
+.contenedor {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+.page-header {
+    margin-bottom: 15px;
+}
+
+.page-header h1 {
+    color: #003366;
+    font-size: 22px;
+    margin: 0 0 5px 0;
+}
+
+.subtitulo {
+    color: #555555;
+    margin: 0;
+}
+
+/* ---------- Cards del inicio ---------- */
+.cards {
+    margin-bottom: 20px;
+}
+
+.card {
+    display: inline-block;
+    width: 200px;
+    vertical-align: top;
+    background-color: #ffffff;
+    border: 2px solid #003366;
+    padding: 10px;
+    margin: 5px;
+    text-align: center;
+}
+
+.card-numero {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #003366;
+}
+
+.card-label {
+    display: block;
+    color: #333333;
+    margin: 5px 0;
+}
+
+.card-link {
+    color: #0000cc;
+    font-size: 13px;
+}
+
+.accesos h2,
+.seccion-titulo {
+    color: #003366;
+    font-size: 18px;
+}
+
+.botonera {
+    margin-top: 10px;
+}
+
+/* ---------- Botones ---------- */
+.btn,
+button {
+    display: inline-block;
+    background-color: #dddddd;
+    color: #000000;
+    border: 1px solid #666666;
+    padding: 6px 12px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    margin: 2px;
+}
+
+.btn:hover,
+button:hover {
+    background-color: #cccccc;
+}
+
+.btn-primario {
+    background-color: #003366;
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background-color: #002244;
+}
+
+.btn-peligro {
+    background-color: #cc0000;
+    color: #ffffff;
+}
+
+.btn-mini {
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+/* ---------- Tablas ---------- */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.tabla th,
+.tabla td {
+    border: 1px solid #999999;
+    padding: 6px 8px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabla th {
+    background-color: #003366;
+    color: #ffffff;
+}
+
+.tabla tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.acciones a,
+.acciones form {
+    display: inline-block;
+}
+
+.vacio {
+    text-align: center;
+    color: #777777;
+}
+
+/* ---------- Badges / estados ---------- */
+.badge {
+    padding: 2px 6px;
+    border: 1px solid #666666;
+    font-size: 12px;
+}
+
+.badge-verde { background-color: #ccffcc; }
+.badge-naranja { background-color: #ffe0b3; }
+.badge-gris { background-color: #dddddd; }
+.texto-rojo { color: #cc0000; font-weight: bold; }
+.texto-verde { color: #008800; font-weight: bold; }
+
+/* ---------- Formularios ---------- */
+.formulario {
+    background-color: #ffffff;
+    border: 1px solid #999999;
+    padding: 15px;
+}
+
+.campo {
+    margin-bottom: 10px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    padding: 5px;
+    border: 1px solid #999999;
+    font-size: 14px;
+    width: 300px;
+    max-width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+.form-acciones {
+    margin-top: 15px;
+}
+
+.nota {
+    color: #555555;
+    font-size: 13px;
+}
+
+.error {
+    color: #cc0000;
+    font-size: 13px;
+}
+
+/* ---------- Alertas ---------- */
+.alerta {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #999999;
+}
+
+.alerta.exito {
+    background-color: #ccffcc;
+    border-color: #008800;
+}
+
+/* ---------- Ficha detalle ---------- */
+.ficha {
+    background-color: #ffffff;
+    border: 1px solid #999999;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.ficha div {
+    margin-bottom: 5px;
+}
+
+.total-label {
+    text-align: right;
+    font-weight: bold;
+}
+
+.total-valor {
+    font-weight: bold;
+    color: #003366;
+}
+
+/* ---------- Barra de busqueda ---------- */
+.barra-busqueda {
+    margin-bottom: 15px;
+}
+
+.barra-busqueda input {
+    padding: 5px;
+    border: 1px solid #999999;
+    width: 300px;
+}
+
+/* ---------- Pagina de error ---------- */
+.panel-error {
+    background-color: #ffffff;
+    border: 2px solid #cc0000;
+    padding: 20px;
+    text-align: center;
+}
+
+.panel-error h1 {
+    color: #cc0000;
+}
+
+/* ---------- Login ---------- */
+.login-caja {
+    width: 320px;
+    margin: 60px auto;
+    background-color: #ffffff;
+    border: 2px solid #003366;
+    padding: 20px;
+}
+
+.login-caja h1 {
+    color: #003366;
+    font-size: 18px;
+    text-align: center;
+    margin: 0 0 5px 0;
+}
+
+.login-caja h2 {
+    font-size: 15px;
+    text-align: center;
+    color: #333333;
+    margin: 0 0 15px 0;
+}
+
+.login-caja input {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #999999;
+    box-sizing: border-box;
+}
+
+.login-caja button {
+    width: 100%;
+    background-color: #003366;
+    color: #ffffff;
+}
+
+.login-error {
+    background-color: #ffcccc;
+    border: 1px solid #cc0000;
+    color: #cc0000;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.login-ayuda {
+    font-size: 12px;
+    color: #666666;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    text-align: center;
+    color: #777777;
+    font-size: 12px;
+    padding: 15px;
+    margin-top: 30px;
+    border-top: 1px solid #cccccc;
+}
+
+/* Administracion de cuentas: tabla desplazable en pantallas pequenas. */
+.tabla-responsive { overflow-x: auto; }
+.tabla-responsive .acciones form { display: inline-block; margin: 4px 0; }
+.nav-links { flex-wrap: wrap; }

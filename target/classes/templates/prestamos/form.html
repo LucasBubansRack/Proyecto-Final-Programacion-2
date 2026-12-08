@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nuevo prestamo')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="contenedor">
+    <header class="page-header">
+        <h1>Nuevo prestamo</h1>
+    </header>
+
+    <form class="formulario" method="post" th:action="@{/prestamos/guardar}" th:object="${prestamoForm}">
+        <div class="grid-3">
+            <div class="campo">
+                <label>Cliente</label>
+                <select th:field="*{idCliente}" required>
+                    <option value="">-- Seleccione un cliente --</option>
+                    <option th:each="c : ${clientes}" th:value="${c.id}"
+                            th:text="${c.apellido + ', ' + c.nombre}">Cliente</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label>Fecha de inicio</label>
+                <input type="date" th:field="*{fechaInicio}" required>
+            </div>
+            <div class="campo">
+                <label>Cantidad de dias</label>
+                <input type="number" min="1" th:field="*{cantidadDias}" required>
+            </div>
+        </div>
+
+        <h2 class="seccion-titulo">Herramientas del prestamo</h2>
+        <table class="tabla">
+            <thead>
+            <tr><th>Herramienta</th><th>Precio/dia</th><th>Disponible</th><th>Cantidad</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="detalle, iter : *{detalles}">
+                <td>
+                    <select th:field="*{detalles[__${iter.index}__].idHerramienta}">
+                        <option value="">-- Ninguna --</option>
+                        <option th:each="h : ${herramientas}" th:value="${h.id}"
+                                th:text="${h.nombre + ' (' + h.marca + ')'}">Herramienta</option>
+                    </select>
+                </td>
+                <td class="col-ref">Ver catalogo</td>
+                <td class="col-ref">Ver stock</td>
+                <td>
+                    <input type="number" min="0" placeholder="0"
+                           th:field="*{detalles[__${iter.index}__].cantidad}">
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <p class="nota">El importe total se calcula automaticamente: cantidad x precio por dia x dias.</p>
+
+        <div class="form-acciones">
+            <button class="btn btn-primario" type="submit">Registrar prestamo</button>
+            <a class="btn" th:href="@{/prestamos}">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
