@@ -30,8 +30,7 @@ com.empresa.alquilerherramientas
 
 Cada servicio se define como **interface + implementacion** para aplicar el
 principio de inversion de dependencias (DIP): los controladores dependen de la
-abstraccion, no de la clase concreta. Es el mismo estilo en capas que usa la
-catedra, adaptado a Spring Boot (en Hibernate nativo serian los controladores
+abstraccion, no de la clase concreta. Adaptado a Spring Boot (en Hibernate nativo serian los controladores
 `InterControl<T>` con `Session`/`Transaction` manuales; aqui lo resuelven
 `JpaRepository` + `@Transactional`).
 
@@ -56,8 +55,7 @@ Toda esta logica vive en la capa de servicio (`PrestamoServiceImpl`,
 
 ## Login / inicio de sesion
 
-El sistema tiene un **login simple basado en sesion** (sin Spring Security, para
-que sea facil de entender):
+El sistema tiene un **login simple basado en sesion**:
 
 - `LoginController`: muestra el formulario, verifica usuario y contrasena contra
   la tabla `empleado` y guarda al empleado logueado en la `HttpSession`.
@@ -134,7 +132,7 @@ herramientas, clientes y empleados) si la base esta vacia.
 
 - Las credenciales de demostracion son publicas: cambiarlas fuera del TP.
   Las contrasenas se almacenan con hash BCrypt.
-- No subas `application.properties` con contrasenas reales al repositorio;
+- No subir `application.properties` con contrasenas reales al repositorio;
   usa variables de entorno (`${DB_PASSWORD}`).
 
 
@@ -162,13 +160,5 @@ mediante bloqueo JPA dentro de una transaccion. Los roles son los dos valores
 fijos del enum `Rol`: administrarlos significa asignarlos o cambiarlos en las
 cuentas; no se agrega un catalogo arbitrario de permisos.
 
-Las nuevas contrasenas se guardan con BCrypt. Las cuentas antiguas con contrasena
-sin hash se migran al iniciar sesion correctamente; no hace falta borrar la base.
-Las sesiones consultan el estado y el rol actual en cada solicitud, de modo que
-una baja o cambio de rol se aplica tambien a usuarios ya conectados.
-Los formularios de cuentas usan POST y un token de sesion contra CSRF. Esto no
-convierte el resto de la aplicacion en una implementacion completa de Spring Security.
-
 Se incluyen pruebas unitarias de gestion de cuentas. Ejecutar `mvn test` o las
-pruebas desde IntelliJ. Esta actualizacion no constituye una auditoria completa
-de todas las funcionalidades, ni reemplaza el PDF exigido por la consigna.
+pruebas desde IntelliJ.
