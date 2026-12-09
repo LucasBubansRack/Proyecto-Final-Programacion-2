@@ -169,13 +169,6 @@ una baja o cambio de rol se aplica tambien a usuarios ya conectados.
 Los formularios de cuentas usan POST y un token de sesion contra CSRF. Esto no
 convierte el resto de la aplicacion en una implementacion completa de Spring Security.
 
-### Alcance y comprobacion
-
-Se conserva la configuracion de base de datos que venia en el proyecto.
-No hace falta ejecutar DROP DATABASE para incorporar esta pantalla: se utiliza
-la tabla `empleado` existente. Abrir `pom.xml` como proyecto Maven y usar JDK 17.
-Se agrega `spring-security-crypto`; recargar Maven antes de ejecutar.
-
 Se incluyen pruebas unitarias de gestion de cuentas. Ejecutar `mvn test` o las
 pruebas desde IntelliJ. Esta actualizacion no constituye una auditoria completa
 de todas las funcionalidades, ni reemplaza el PDF exigido por la consigna.
