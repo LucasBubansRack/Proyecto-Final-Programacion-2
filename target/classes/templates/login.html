@@ -1,40 +1,36 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><!-- DISEÑO: cambios de presentación. Se conservan los atributos Thymeleaf, las rutas y los campos que procesa el backend. -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesion - Alquiler de Herramientas</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iniciar sesion - Alquiler de Herramientas</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}"/>
 </head>
-<body>
-
-<div class="login-caja">
-    <h1>Alquiler de Herramientas</h1>
-    <h2>Iniciar sesion</h2>
-
-    <p class="login-error" th:if="${error}" th:text="${error}"></p>
-
-    <form method="post" th:action="@{/login}">
-        <p>
-            <label>Usuario:</label><br>
-            <input type="text" name="username" required autofocus>
-        </p>
-        <p>
-            <label>Contrasena:</label><br>
-            <input type="password" name="password" required>
-        </p>
-        <p>
-            <button type="submit">Entrar</button>
-        </p>
-    </form>
-
-    <hr>
-    <p class="login-ayuda">
-        Usuarios de prueba:<br>
-        admin / admin123 (administrador)<br>
+<body class="login-page">
+<main class="login-shell"><section class="login-visual"><div class="login-brand"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18a2.12 2.12 0 0 0 3 3l5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3z"></path></svg> AlquilerTools</div><span class="eyebrow">TU OPERACIÓN, EN ORDEN</span><h2>Más control.<br/>Mejor gestión.</h2><p>Clientes, herramientas y préstamos. Todo lo que necesitás para administrar tu empresa en un solo lugar.</p><div class="login-features"><div><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z M3 7v10l9 4 9-4V7 M12 11v10 M7.5 5l9 4"></path></svg>Inventario organizado</div><div><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M8 3H5v18h14V3h-3 M8 2h8v4H8z M8 10h8 M8 14h8 M8 18h5"></path></svg>Préstamos y devoluciones</div><div><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a6 6 0 0 1 12 0 M18 15l3 1v3l-3 2-3-2v-3z"></path></svg>Acceso por roles</div></div><small>SISTEMA DE ALQUILER DE HERRAMIENTAS</small></section><div class="login-caja"><span class="eyebrow">BIENVENIDO</span>
+<h1 class="login-title">Alquiler de Herramientas</h1>
+<h2>Iniciar sesion</h2><p class="login-intro">Ingresá con tu cuenta para acceder al espacio de trabajo.</p>
+<p class="login-error" role="status" th:if="${error}" th:text="${error}"></p>
+<form method="post" th:action="@{/login}">
+<p>
+<label>Usuario:</label><br/>
+<input autofocus="" name="username" required="" type="text"/>
+</p>
+<p>
+<label>Contrasena:</label><br/>
+<input name="password" required="" type="password"/>
+</p>
+<p>
+<button class="btn btn-primario" type="submit">Entrar</button>
+</p>
+</form>
+<hr/>
+<p class="login-ayuda">
+        Usuarios de prueba:<br/>
+        admin / admin123 (administrador)<br/>
         clopez / 1234 (empleado)
     </p>
-</div>
-
+</div></main>
 </body>
 </html>

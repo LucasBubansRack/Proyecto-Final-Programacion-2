@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><!-- DISEÑO: cambios de presentación. Se conservan los atributos Thymeleaf, las rutas y los campos que procesa el backend. -->
 <head th:replace="~{fragments/layout :: head('Error')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
-
 <main class="contenedor">
-    <section class="panel-error">
-        <h1 th:text="${titulo} ?: 'Ocurrio un error'">Ocurrio un error</h1>
-        <p th:text="${mensaje} ?: 'No se pudo completar la operacion.'">Mensaje de error</p>
-        <a class="btn btn-primario" th:href="@{/}">Volver al inicio</a>
-    </section>
+<section class="panel-error">
+<h1 th:text="${titulo} ?: 'Ocurrio un error'">Ocurrio un error</h1>
+<p th:text="${mensaje} ?: 'No se pudo completar la operacion.'">Mensaje de error</p>
+<a class="btn btn-primario" th:href="@{/}">Volver al inicio</a>
+</section>
 </main>
-
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

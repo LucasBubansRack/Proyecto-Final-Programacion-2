@@ -1,44 +1,41 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><!-- DISEÑO: cambios de presentación. Se conservan los atributos Thymeleaf, las rutas y los campos que procesa el backend. -->
 <head th:replace="~{fragments/layout :: head('Devoluciones')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
-
 <main class="contenedor">
-    <header class="page-header">
-        <h1>Devoluciones</h1>
-        <p class="subtitulo">Prestamos activos pendientes de devolucion</p>
-    </header>
-
-    <div class="alerta exito" th:if="${exito}" th:text="${exito}"></div>
-
-    <table class="tabla">
-        <thead>
-        <tr>
-            <th>#</th><th>Cliente</th><th>Fecha inicio</th>
-            <th>Devolucion prevista</th><th>Importe</th><th>Accion</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="p : ${prestamos}">
-            <td th:text="${p.id}">1</td>
-            <td th:text="${p.cliente.apellido + ', ' + p.cliente.nombre}">Perez, Juan</td>
-            <td th:text="${#temporals.format(p.fechaInicio,'dd/MM/yyyy')}">01/01/2026</td>
-            <td th:text="${#temporals.format(p.fechaDevolucionPrevista,'dd/MM/yyyy')}">02/01/2026</td>
-            <td th:text="'$ ' + ${#numbers.formatDecimal(p.importeTotal,1,2)}">$ 0,00</td>
-            <td class="acciones">
-                <form method="post" th:action="@{/devoluciones/registrar/{id}(id=${p.id})}">
-                    <button class="btn btn-mini btn-primario" type="submit">Registrar devolucion</button>
-                </form>
-            </td>
-        </tr>
-        <tr th:if="${#lists.isEmpty(prestamos)}">
-            <td colspan="6" class="vacio">No hay prestamos pendientes de devolucion.</td>
-        </tr>
-        </tbody>
-    </table>
+<header class="page-header"><span class="eyebrow">ESPACIO DE TRABAJO</span>
+<h1>Devoluciones</h1>
+<p class="subtitulo">Prestamos activos pendientes de devolucion</p>
+</header>
+<div class="alerta exito" role="status" th:if="${exito}" th:text="${exito}"></div>
+<div class="tabla-responsive"><table class="tabla">
+<thead>
+<tr>
+<th>#</th><th>Cliente</th><th>Fecha inicio</th>
+<th>Devolucion prevista</th><th>Importe</th><th>Accion</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="p : ${prestamos}">
+<td th:text="${p.id}">1</td>
+<td th:text="${p.cliente.apellido + ', ' + p.cliente.nombre}">Perez, Juan</td>
+<td th:text="${#temporals.format(p.fechaInicio,'dd/MM/yyyy')}">01/01/2026</td>
+<td th:text="${#temporals.format(p.fechaDevolucionPrevista,'dd/MM/yyyy')}">02/01/2026</td>
+<td th:text="'$ ' + ${#numbers.formatDecimal(p.importeTotal,1,2)}">$ 0,00</td>
+<td class="acciones">
+<form method="post" th:action="@{/devoluciones/registrar/{id}(id=${p.id})}">
+<button class="btn btn-mini btn-primario" type="submit">Registrar devolucion</button>
+</form>
+</td>
+</tr>
+<tr th:if="${#lists.isEmpty(prestamos)}">
+<td class="vacio" colspan="6">No hay prestamos pendientes de devolucion.</td>
+</tr>
+</tbody>
+</table></div>
 </main>
-
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

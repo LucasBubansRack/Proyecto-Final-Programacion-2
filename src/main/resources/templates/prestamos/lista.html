@@ -1,48 +1,43 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><!-- DISEÑO: cambios de presentación. Se conservan los atributos Thymeleaf, las rutas y los campos que procesa el backend. -->
 <head th:replace="~{fragments/layout :: head('Prestamos')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
-
 <main class="contenedor">
-    <header class="page-header">
-        <h1>Prestamos</h1>
-        <a class="btn btn-primario" th:href="@{/prestamos/nuevo}">+ Nuevo prestamo</a>
-    </header>
-
-    <div class="alerta exito" th:if="${exito}" th:text="${exito}"></div>
-
-    <table class="tabla">
-        <thead>
-        <tr>
-            <th>#</th><th>Cliente</th><th>Fecha inicio</th><th>Dias</th>
-            <th>Devolucion prevista</th><th>Importe</th><th>Estado</th><th>Acciones</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="p : ${prestamos}">
-            <td th:text="${p.id}">1</td>
-            <td th:text="${p.cliente.apellido + ', ' + p.cliente.nombre}">Perez, Juan</td>
-            <td th:text="${#temporals.format(p.fechaInicio,'dd/MM/yyyy')}">01/01/2026</td>
-            <td th:text="${p.cantidadDias}">1</td>
-            <td th:text="${#temporals.format(p.fechaDevolucionPrevista,'dd/MM/yyyy')}">02/01/2026</td>
-            <td th:text="'$ ' + ${#numbers.formatDecimal(p.importeTotal,1,2)}">$ 0,00</td>
-            <td>
-                <span class="badge"
-                      th:classappend="${p.estado.name()=='ACTIVO'} ? 'badge-naranja' : 'badge-verde'"
-                      th:text="${p.estado}">ACTIVO</span>
-            </td>
-            <td class="acciones">
-                <a class="btn btn-mini" th:href="@{/prestamos/ver/{id}(id=${p.id})}">Ver</a>
-            </td>
-        </tr>
-        <tr th:if="${#lists.isEmpty(prestamos)}">
-            <td colspan="8" class="vacio">No hay prestamos registrados.</td>
-        </tr>
-        </tbody>
-    </table>
+<header class="page-header"><span class="eyebrow">ESPACIO DE TRABAJO</span>
+<h1>Prestamos</h1>
+<a class="btn btn-primario" th:href="@{/prestamos/nuevo}">+ Nuevo prestamo</a>
+<p class="subtitulo">Consultá las operaciones, sus importes y el estado de cada préstamo.</p></header>
+<div class="alerta exito" role="status" th:if="${exito}" th:text="${exito}"></div>
+<div class="tabla-responsive"><table class="tabla">
+<thead>
+<tr>
+<th>#</th><th>Cliente</th><th>Fecha inicio</th><th>Dias</th>
+<th>Devolucion prevista</th><th>Importe</th><th>Estado</th><th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="p : ${prestamos}">
+<td th:text="${p.id}">1</td>
+<td th:text="${p.cliente.apellido + ', ' + p.cliente.nombre}">Perez, Juan</td>
+<td th:text="${#temporals.format(p.fechaInicio,'dd/MM/yyyy')}">01/01/2026</td>
+<td th:text="${p.cantidadDias}">1</td>
+<td th:text="${#temporals.format(p.fechaDevolucionPrevista,'dd/MM/yyyy')}">02/01/2026</td>
+<td th:text="'$ ' + ${#numbers.formatDecimal(p.importeTotal,1,2)}">$ 0,00</td>
+<td>
+<span class="badge" th:classappend="${p.estado.name()=='ACTIVO'} ? 'badge-naranja' : 'badge-verde'" th:text="${p.estado}">ACTIVO</span>
+</td>
+<td class="acciones">
+<a class="btn btn-mini" th:href="@{/prestamos/ver/{id}(id=${p.id})}">Ver</a>
+</td>
+</tr>
+<tr th:if="${#lists.isEmpty(prestamos)}">
+<td class="vacio" colspan="8">No hay prestamos registrados.</td>
+</tr>
+</tbody>
+</table></div>
 </main>
-
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

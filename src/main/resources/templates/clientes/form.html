@@ -1,65 +1,61 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><!-- DISEÑO: cambios de presentación. Se conservan los atributos Thymeleaf, las rutas y los campos que procesa el backend. -->
 <head th:replace="~{fragments/layout :: head('Cliente')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
-
 <main class="contenedor">
-    <header class="page-header">
-        <h1 th:text="${cliente.id} != null ? 'Editar cliente' : 'Nuevo cliente'">Nuevo cliente</h1>
-    </header>
-
-    <form class="formulario" method="post" th:action="@{/clientes/guardar}" th:object="${cliente}">
-        <input type="hidden" th:field="*{id}">
-
-        <div class="grid-2">
-            <div class="campo">
-                <label>Nombre</label>
-                <input type="text" th:field="*{nombre}">
-                <span class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
-            </div>
-            <div class="campo">
-                <label>Apellido</label>
-                <input type="text" th:field="*{apellido}">
-                <span class="error" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></span>
-            </div>
-            <div class="campo">
-                <label>CUIL / CUIT</label>
-                <input type="text" th:field="*{cuilCuit}">
-            </div>
-            <div class="campo">
-                <label>Telefono</label>
-                <input type="text" th:field="*{telefono}">
-            </div>
-            <div class="campo">
-                <label>Email</label>
-                <input type="email" th:field="*{email}">
-                <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
-            </div>
-            <div class="campo">
-                <label>Direccion</label>
-                <input type="text" th:field="*{direccion}">
-            </div>
-            <div class="campo">
-                <label>Tipo de cliente</label>
-                <select th:field="*{tipoCliente}">
-                    <option value="PARTICULAR">Particular</option>
-                    <option value="EMPRESA">Empresa</option>
-                </select>
-            </div>
-            <div class="campo">
-                <label>Razon social (si es empresa)</label>
-                <input type="text" th:field="*{razonSocial}">
-            </div>
-        </div>
-
-        <div class="form-acciones">
-            <button class="btn btn-primario" type="submit">Guardar</button>
-            <a class="btn" th:href="@{/clientes}">Cancelar</a>
-        </div>
-    </form>
+<header class="page-header"><span class="eyebrow">ESPACIO DE TRABAJO</span>
+<h1 th:text="${cliente.id} != null ? 'Editar cliente' : 'Nuevo cliente'">Nuevo cliente</h1>
+<p class="subtitulo">Completá los datos de contacto y la información del cliente.</p></header>
+<form class="formulario" method="post" th:action="@{/clientes/guardar}" th:object="${cliente}">
+<input th:field="*{id}" type="hidden"/>
+<div class="grid-2">
+<div class="campo">
+<label>Nombre</label>
+<input th:field="*{nombre}" type="text"/>
+<span class="error" th:errors="*{nombre}" th:if="${#fields.hasErrors('nombre')}"></span>
+</div>
+<div class="campo">
+<label>Apellido</label>
+<input th:field="*{apellido}" type="text"/>
+<span class="error" th:errors="*{apellido}" th:if="${#fields.hasErrors('apellido')}"></span>
+</div>
+<div class="campo">
+<label>CUIL / CUIT</label>
+<input th:field="*{cuilCuit}" type="text"/>
+</div>
+<div class="campo">
+<label>Telefono</label>
+<input th:field="*{telefono}" type="text"/>
+</div>
+<div class="campo">
+<label>Email</label>
+<input th:field="*{email}" type="email"/>
+<span class="error" th:errors="*{email}" th:if="${#fields.hasErrors('email')}"></span>
+</div>
+<div class="campo">
+<label>Direccion</label>
+<input th:field="*{direccion}" type="text"/>
+</div>
+<div class="campo">
+<label>Tipo de cliente</label>
+<select th:field="*{tipoCliente}">
+<option value="PARTICULAR">Particular</option>
+<option value="EMPRESA">Empresa</option>
+</select>
+</div>
+<div class="campo">
+<label>Razon social (si es empresa)</label>
+<input th:field="*{razonSocial}" type="text"/>
+</div>
+</div>
+<div class="form-acciones">
+<button class="btn btn-primario" type="submit">Guardar</button>
+<a class="btn" th:href="@{/clientes}">Cancelar</a>
+</div>
+</form>
 </main>
-
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

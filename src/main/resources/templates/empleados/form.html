@@ -1,32 +1,33 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><!-- DISEÑO: cambios de presentación. Se conservan los atributos Thymeleaf, las rutas y los campos que procesa el backend. -->
 <head th:replace="~{fragments/layout :: head('Cuenta de empleado')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <main class="contenedor">
-    <header class="page-header"><h1 th:text="${empleadoForm.id != null} ? 'Editar cuenta y rol' : 'Nueva cuenta'">Cuenta</h1></header>
-    <form class="formulario" method="post" th:action="@{/empleados/guardar}" th:object="${empleadoForm}">
-        <input type="hidden" th:field="*{id}">
-        <input type="hidden" name="tokenEmpleados" th:value="${tokenEmpleados}">
-        <div class="error" th:if="${#fields.hasAnyErrors()}"><p th:each="err : ${#fields.allErrors()}" th:text="${err}"></p></div>
-        <div class="grid-2">
-            <div class="campo"><label for="nombre">Nombre</label><input id="nombre" type="text" th:field="*{nombre}" required maxlength="100"></div>
-            <div class="campo"><label for="apellido">Apellido</label><input id="apellido" type="text" th:field="*{apellido}" required maxlength="100"></div>
-            <div class="campo"><label for="username">Usuario de acceso</label><input id="username" type="text" th:field="*{username}" required minlength="3" maxlength="60" autocomplete="off"></div>
-            <div class="campo"><label for="password">Contrasena</label>
-                <input id="password" name="password" type="password" autocomplete="new-password" minlength="4" maxlength="72" th:required="${empleadoForm.id == null}">
-                <small>Al editar, dejala vacia para conservar la actual. Minimo 4 caracteres; se almacena como hash BCrypt.</small>
-            </div>
-            <div class="campo"><label for="rol">Rol</label><select id="rol" th:field="*{rol}" required>
-                <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option>
-            </select></div>
-            <div class="campo"><label for="activo">Cuenta activa</label><input id="activo" type="checkbox" th:field="*{activo}">
-                <small>Desmarcar impide el acceso. Marcar reactiva una cuenta dada de baja.</small>
-            </div>
-        </div>
-        <p>No podes dar de baja tu propia cuenta ni quitarte el rol de administrador. Debe quedar un administrador activo.</p>
-        <div class="form-acciones"><button class="btn btn-primario" type="submit">Guardar</button><a class="btn" th:href="@{/empleados}">Cancelar</a></div>
-    </form>
+<header class="page-header"><span class="eyebrow">ESPACIO DE TRABAJO</span><h1 th:text="${empleadoForm.id != null} ? 'Editar cuenta y rol' : 'Nueva cuenta'">Cuenta</h1><p class="subtitulo">Gestioná los datos de acceso y los permisos de la cuenta.</p></header>
+<form class="formulario" method="post" th:action="@{/empleados/guardar}" th:object="${empleadoForm}">
+<input th:field="*{id}" type="hidden"/>
+<input name="tokenEmpleados" th:value="${tokenEmpleados}" type="hidden"/>
+<div class="error" th:if="${#fields.hasAnyErrors()}"><p th:each="err : ${#fields.allErrors()}" th:text="${err}"></p></div>
+<div class="grid-2">
+<div class="campo"><label for="nombre">Nombre</label><input id="nombre" maxlength="100" required="" th:field="*{nombre}" type="text"/></div>
+<div class="campo"><label for="apellido">Apellido</label><input id="apellido" maxlength="100" required="" th:field="*{apellido}" type="text"/></div>
+<div class="campo"><label for="username">Usuario de acceso</label><input autocomplete="off" id="username" maxlength="60" minlength="3" required="" th:field="*{username}" type="text"/></div>
+<div class="campo"><label for="password">Contrasena</label>
+<input autocomplete="new-password" id="password" maxlength="72" minlength="4" name="password" th:required="${empleadoForm.id == null}" type="password"/>
+<small>Al editar, dejala vacia para conservar la actual. Minimo 4 caracteres; se almacena como hash BCrypt.</small>
+</div>
+<div class="campo"><label for="rol">Rol</label><select id="rol" required="" th:field="*{rol}">
+<option th:each="r : ${roles}" th:text="${r}" th:value="${r}"></option>
+</select></div>
+<div class="campo"><label for="activo">Cuenta activa</label><input id="activo" th:field="*{activo}" type="checkbox"/>
+<small>Desmarcar impide el acceso. Marcar reactiva una cuenta dada de baja.</small>
+</div>
+</div>
+<p>No podes dar de baja tu propia cuenta ni quitarte el rol de administrador. Debe quedar un administrador activo.</p>
+<div class="form-acciones"><button class="btn btn-primario" type="submit">Guardar</button><a class="btn" th:href="@{/empleados}">Cancelar</a></div>
+</form>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body></html>

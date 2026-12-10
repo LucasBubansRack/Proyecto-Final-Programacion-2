@@ -1,49 +1,45 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><!-- DISEÑO: cambios de presentación. Se conservan los atributos Thymeleaf, las rutas y los campos que procesa el backend. -->
 <head th:replace="~{fragments/layout :: head('Clientes')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
-
 <main class="contenedor">
-    <header class="page-header">
-        <h1>Clientes</h1>
-        <a class="btn btn-primario" th:href="@{/clientes/nuevo}">+ Nuevo cliente</a>
-    </header>
-
-    <div class="alerta exito" th:if="${exito}" th:text="${exito}"></div>
-
-    <form class="barra-busqueda" method="get" th:action="@{/clientes}">
-        <input type="text" name="q" th:value="${q}" placeholder="Buscar por nombre, apellido o CUIT...">
-        <button class="btn" type="submit">Buscar</button>
-    </form>
-
-    <table class="tabla">
-        <thead>
-        <tr>
-            <th>#</th><th>Apellido y nombre</th><th>CUIL/CUIT</th><th>Telefono</th>
-            <th>Email</th><th>Tipo</th><th>Acciones</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="c : ${clientes}">
-            <td th:text="${c.id}">1</td>
-            <td th:text="${c.apellido + ', ' + c.nombre}">Perez, Juan</td>
-            <td th:text="${c.cuilCuit}">-</td>
-            <td th:text="${c.telefono}">-</td>
-            <td th:text="${c.email}">-</td>
-            <td th:text="${c.tipoCliente}">-</td>
-            <td class="acciones">
-                <a class="btn btn-mini" th:href="@{/clientes/editar/{id}(id=${c.id})}">Editar</a>
-                <a class="btn btn-mini btn-peligro" th:href="@{/clientes/baja/{id}(id=${c.id})}">Baja</a>
-            </td>
-        </tr>
-        <tr th:if="${#lists.isEmpty(clientes)}">
-            <td colspan="7" class="vacio">No hay clientes para mostrar.</td>
-        </tr>
-        </tbody>
-    </table>
+<header class="page-header"><span class="eyebrow">ESPACIO DE TRABAJO</span>
+<h1>Clientes</h1>
+<a class="btn btn-primario" th:href="@{/clientes/nuevo}">+ Nuevo cliente</a>
+<p class="subtitulo">Tu cartera de clientes, organizada en un solo lugar.</p></header>
+<div class="alerta exito" role="status" th:if="${exito}" th:text="${exito}"></div>
+<form class="barra-busqueda" method="get" role="search" th:action="@{/clientes}">
+<input name="q" placeholder="Buscar por nombre, apellido o CUIT..." th:value="${q}" type="text"/>
+<button class="btn" type="submit">Buscar</button>
+</form>
+<div class="tabla-responsive"><table class="tabla">
+<thead>
+<tr>
+<th>#</th><th>Apellido y nombre</th><th>CUIL/CUIT</th><th>Telefono</th>
+<th>Email</th><th>Tipo</th><th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="c : ${clientes}">
+<td th:text="${c.id}">1</td>
+<td th:text="${c.apellido + ', ' + c.nombre}">Perez, Juan</td>
+<td th:text="${c.cuilCuit}">-</td>
+<td th:text="${c.telefono}">-</td>
+<td th:text="${c.email}">-</td>
+<td th:text="${c.tipoCliente}">-</td>
+<td class="acciones">
+<a class="btn btn-mini" th:href="@{/clientes/editar/{id}(id=${c.id})}">Editar</a>
+<a class="btn btn-mini btn-peligro" th:href="@{/clientes/baja/{id}(id=${c.id})}">Baja</a>
+</td>
+</tr>
+<tr th:if="${#lists.isEmpty(clientes)}">
+<td class="vacio" colspan="7">No hay clientes para mostrar.</td>
+</tr>
+</tbody>
+</table></div>
 </main>
-
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
